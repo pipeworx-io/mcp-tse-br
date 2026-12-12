@@ -1,0 +1,38 @@
+[
+  {
+    "name": "tse_datasets",
+    "description": "List TSE (Brazilian electoral court) open datasets matching a keyword, such as candidates, results or voter profile, with title, last update and number of files. Source: Tribunal Superior Eleitoral.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Keyword in Portuguese, e.g. \"candidatos\", \"resultados\", \"eleitorado\"."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Max datasets (default 10, max 50)."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "tse_dataset",
+    "description": "Describe one TSE open dataset by id: description, update date, license and its downloadable files (name, format, size, year). Source: Tribunal Superior Eleitoral.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Dataset id from tse_datasets, e.g. \"candidatos-2022\"."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  }
+]
